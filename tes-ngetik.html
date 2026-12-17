@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ketik Cepat – Tiga Game Tes Kecepatan Mengetik</title>
+<meta name="claude:search" content="Kumpulan tiga game untuk menguji kecepatan mengetik dalam bahasa Indonesia: tes kata per menit, hujan kata, dan lomba 25 kata. Menampilkan WPM, akurasi, dan skor terbaik. Mirip Monkeytype atau TypeRacer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#e6eaf2;--panel:#f7f8fc;--ink:#14182b;--mute:#5d6580;--line:#c3cadb;--acc:#2f4bff;--accink:#fff;--ok:#12805c;--bad:#d8374a;--key:#fff;--keyedge:#aab3cb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131f;--panel:#181d2e;--ink:#e8ebf7;--mute:#949cba;--line:#2c3350;--acc:#7b8dff;--accink:#10131f;--ok:#4cd6a0;--bad:#ff7487;--key:#222943;--keyedge:#0b0e19}}
+:root[data-theme="dark"]{--bg:#10131f;--panel:#181d2e;--ink:#e8ebf7;--mute:#949cba;--line:#2c3350;--acc:#7b8dff;--accink:#10131f;--ok:#4cd6a0;--bad:#ff7487;--key:#222943;--keyedge:#0b0e19}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:1050px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+h2{margin:0 0 4px;font-size:1.3rem}
+p{margin:0}.mute{color:var(--mute)}
+.mono,.words,input{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.menu{display:grid;gap:14px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--key);border:1.5px solid var(--keyedge);border-bottom-width:6px;border-radius:14px;padding:18px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:transform .08s,border-bottom-width .08s}
+.card:hover{border-color:var(--acc)}
+.card:active{transform:translateY(4px);border-bottom-width:2px}
+.card .best{margin-top:12px;font-size:.85rem;color:var(--mute)}
+.btn{background:var(--acc);color:var(--accink);border:0;border-bottom:4px solid rgba(0,0,0,.25);border-radius:10px;padding:10px 18px;font:600 1rem "Bricolage Grotesque",sans-serif;cursor:pointer}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:92px}
+.stat b{display:block;font-size:1.6rem;line-height:1.1}
+.stat span{font-size:.8rem;color:var(--mute)}
+.words{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;font-size:1.2rem;line-height:1.9;height:220px;overflow:hidden;user-select:none;word-break:break-word}
+.words span{border-radius:3px}
+.words .ok{color:var(--ok)}.words .bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.words .cur{box-shadow:-2px 0 0 var(--acc);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{box-shadow:-2px 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.words .cur{animation:none}}
+input.type{width:100%;margin-top:12px;padding:13px 14px;font-size:1.15rem;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+input.type.err{border-color:var(--bad)}
+.rain{position:relative;height:340px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rain .w{position:absolute;padding:3px 9px;border-radius:8px;background:var(--key);border:1.5px solid var(--keyedge);border-bottom-width:3px;font:600 1rem "JetBrains Mono",monospace;white-space:nowrap}
+.rain .w.m{border-color:var(--acc);color:var(--acc)}
+.rain .floor{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--bad)}
+.big{font-size:clamp(2rem,9vw,3.4rem);font-weight:800;text-align:center;margin:18px 0 4px;word-break:break-all}
+.next{text-align:center;font-size:1.1rem;color:var(--mute);min-height:1.8em}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px}
+.res .stats{margin:12px 0 16px}.row{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:flex;gap:6px}.seg button{padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 .95rem "Bricolage Grotesque",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:34px;font-weight:800;letter-spacing:-.02em}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--acc);color:var(--accink);font-size:1.2rem;box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 28%,transparent)}
+.brand-note,.eyebrow{font:600 .72rem "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mute)}
+.brand-note{margin-left:2px;padding:4px 8px;border:1px solid var(--line);border-radius:999px}
+.hero{max-width:660px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;color:var(--acc)}
+.eyebrow::before{content:"";width:20px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(2.7rem,8vw,5rem);letter-spacing:-.055em}
+.hero h1 span{color:var(--acc)}
+.hero>p{max-width:550px;font-size:1.05rem;line-height:1.7}
+.menu{gap:16px;margin-top:32px}
+.card{--card-accent:var(--acc);position:relative;display:flex;min-height:230px;flex-direction:column;align-items:flex-start;overflow:hidden;padding:20px;background:var(--panel);border:1px solid var(--line);border-bottom:4px solid var(--card-accent);border-radius:18px;box-shadow:0 8px 24px rgba(20,24,43,.045);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.card:nth-child(2){--card-accent:#e39330}
+.card:nth-child(3){--card-accent:#29a780}
+.card::before{content:"";display:grid;place-items:center;width:48px;height:48px;margin-bottom:18px;border-radius:15px;background:color-mix(in srgb,var(--card-accent) 15%,var(--panel));font-size:1.45rem;transition:transform .2s ease}
+.card[data-g="test"]::before{content:"⌨"}
+.card[data-g="rain"]::before{content:"☄"}
+.card[data-g="sprint"]::before{content:"🏁"}
+.card[data-g="daily"]{--card-accent:#9b62ea}
+.card[data-g="daily"]::before{content:"✦"}
+.card::after{content:"↗";position:absolute;right:20px;top:24px;color:var(--mute);font-size:1.15rem;transition:transform .2s ease,color .2s ease}
+.card h2{margin-bottom:7px;font-size:1.12rem}
+.card>p:not(.best){font-size:.92rem;line-height:1.55}
+.card .best{width:100%;margin-top:auto;padding-top:18px;font:500 .78rem "JetBrains Mono",monospace}
+.card:hover{transform:translateY(-4px);border-color:var(--card-accent);border-bottom-width:4px;box-shadow:0 14px 30px rgba(20,24,43,.10)}
+.card:hover::before{transform:rotate(-6deg) scale(1.06)}
+.card:hover::after{transform:translate(3px,-3px);color:var(--card-accent)}
+.card:active{transform:translateY(-1px);border-bottom-width:3px}
+.btn{border-radius:12px;box-shadow:0 5px 12px color-mix(in srgb,var(--acc) 20%,transparent);transition:transform .15s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{box-shadow:none;background:var(--panel)}
+.top h2{font-size:1.55rem;letter-spacing:-.025em}
+.stats{gap:12px}
+.stat{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 15px;box-shadow:0 5px 16px rgba(20,24,43,.035)}
+.stat b{font-size:1.8rem;letter-spacing:-.04em}
+.stat span{font:500 .72rem "JetBrains Mono",monospace}
+.words,.rain{border-radius:16px;box-shadow:inset 0 1px rgba(255,255,255,.35)}
+input.type{border-radius:12px;transition:border-color .15s ease,box-shadow .15s ease}
+input.type:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 15%,transparent)}
+.res{border-radius:18px;box-shadow:0 12px 32px rgba(20,24,43,.07)}
+.big{letter-spacing:-.045em}
+.daily-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.85fr);gap:14px;align-items:start}
+.daily-layout .res{margin-top:0;padding:18px}
+.daily-layout h3{margin:0 0 12px;font-size:1.05rem}
+.daily-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.daily-label{font:600 .72rem "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--acc)}
+.daily-setup{display:flex;align-items:end;gap:10px;margin-bottom:14px}
+.daily-setup label{display:block;margin-bottom:5px;font-size:.8rem;color:var(--mute)}
+.daily-setup input{width:100%;margin:0;padding:10px 12px;font-size:1rem}
+.daily-name-field{flex:1}
+.daily-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.daily-list li,.daily-empty{padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.84rem}
+.daily-list li{display:flex;justify-content:space-between;gap:10px}
+.daily-list li strong{font:600 .82rem "JetBrains Mono",monospace}
+.daily-status{min-height:1.5em;margin:0 0 10px;color:var(--mute);font-size:.88rem}
+.daily-challenge .big{margin:14px 0 2px}
+.daily-challenge .next{margin-bottom:10px}
+.daily-challenge .stats{margin-bottom:10px}
+.daily-side{display:grid;gap:14px}
+.daily-side .res{min-width:0}
+.daily-side .mute{font-size:.84rem}
+body{background-image:radial-gradient(ellipse at 92% 5%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 30rem),radial-gradient(ellipse at 5% 90%,color-mix(in srgb,#e39330 7%,transparent),transparent 28rem)}
+@media(max-width:540px){
+  main{padding:22px 16px 42px}
+  .brand{margin-bottom:28px}
+  .menu{grid-template-columns:1fr;margin-top:24px}
+  .card{min-height:190px}
+  .stat{min-width:calc(50% - 8px)}
+  .top{align-items:flex-start}
+  .daily-layout{grid-template-columns:1fr}
+  .daily-setup{align-items:stretch;flex-direction:column}
+}
+@media(min-width:541px) and (max-width:760px){.daily-layout{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div id="menu">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">⌨</span><span>Ketik Cepat</span><span class="brand-note">ARCADE</span></div>
+  <div class="hero">
+    <p class="eyebrow">LATIHAN MENGETIK · LEVEL UP</p>
+    <h1>Ketik lebih cepat.<br><span>Jago setiap hari.</span></h1>
+    <p class="mute">Asah kecepatan dan akurasi lewat tiga game singkat. Pilih tantanganmu dan pecahkan rekor terbaik!</p>
+  </div>
+  <div class="menu">
+    <button class="card" data-g="test"><h2>Tes Kata per Menit</h2><p class="mute">Ketik paragraf sebanyak mungkin sebelum waktu habis.</p><p class="best" id="b-test"></p></button>
+    <button class="card" data-g="rain"><h2>Hujan Kata</h2><p class="mute">Ketik kata yang jatuh sebelum menyentuh garis merah. Nyawa Anda 5.</p><p class="best" id="b-rain"></p></button>
+    <button class="card" data-g="sprint"><h2>Lomba 25 Kata</h2><p class="mute">Selesaikan 25 kata secepat mungkin. Kata salah tidak bisa dilewati.</p><p class="best" id="b-sprint"></p></button>
+    <button class="card" data-g="daily"><h2>Tantangan Harian</h2><p class="mute">Kata yang sama untuk semua pemain. Catat skor dan kejar posisi di leaderboard!</p><p class="best" id="b-daily"></p></button>
+  </div>
+</div>
+<section id="game" hidden></section>
+</main>
+<script>
+const W="saya kamu dia kami kita mereka yang untuk dengan dari pada dalam akan sudah belum bisa harus ingin pergi datang makan minum tidur bangun belajar bekerja bermain membaca menulis berbicara mendengar melihat berjalan berlari duduk berdiri rumah sekolah kantor pasar jalan kota desa sungai gunung laut pantai hutan sawah kebun taman buku meja kursi pintu jendela lampu kertas pensil tas sepatu baju topi mobil motor sepeda kereta pesawat kapal hujan angin panas dingin pagi siang sore malam hari minggu bulan tahun waktu cepat lambat besar kecil tinggi rendah panjang pendek baru lama baik buruk indah bersih kotor mudah sulit senang sedih marah takut berani pintar rajin teman keluarga ibu bapak kakak adik guru murid dokter petani nelayan nasi ayam ikan sayur buah teh kopi gula garam air api tanah langit bintang matahari bulan awan pelangi kucing anjing burung kerbau kuda harimau gajah cerita lagu gambar warna angka huruf kata kalimat bahasa negara budaya sejarah ilmu kerja hidup cinta harapan mimpi tujuan usaha hasil mulai selesai tunggu cari temukan kirim terima beli jual bayar pilih ambil taruh buka tutup nyalakan matikan bantu tanya jawab ingat lupa pikir rasa tahu mau tidak ada juga masih lagi sangat sekali selalu kadang sering jarang pernah tetapi karena jika ketika sambil supaya agar atau dan lalu kemudian akhirnya".split(" ");
+const $=s=>document.querySelector(s),root=$("#game"),menu=$("#menu");
+const rnd=n=>Array.from({length:n},()=>W[Math.random()*W.length|0]);
+const store={get(k){try{return +localStorage.getItem("kc_"+k)||0}catch(e){return 0}},set(k,v){try{localStorage.setItem("kc_"+k,v)}catch(e){}}};
+let stop=null,gname="";
+function bests(){$("#b-test").textContent=store.get("test")?"Terbaik: "+store.get("test")+" WPM":"Belum ada skor";$("#b-rain").textContent=store.get("rain")?"Terbaik: "+store.get("rain")+" poin":"Belum ada skor";$("#b-sprint").textContent=store.get("sprint")?"Terbaik: "+store.get("sprint")+" WPM":"Belum ada skor";$("#b-daily").textContent=store.get("daily")?"Rekor pribadi: "+store.get("daily")+" WPM":"Tantangan baru setiap hari"}
+function enterPage(page){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||typeof page.animate!=="function")return;page.animate([{opacity:0,transform:"translateY(14px) scale(.99)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:340,easing:"cubic-bezier(.2,.8,.2,1)"})}
+function show(g){if(stop)stop();stop=null;menu.hidden=!!g;root.hidden=!g;if(!g){bests();enterPage(menu);return}gname=g;({test,rain,sprint,daily})[g]();enterPage(root)}
+document.querySelectorAll(".card").forEach(c=>c.onclick=()=>show(c.dataset.g));
+function head(t){root.innerHTML=`<div class="top"><h2>${t}</h2><button class="btn ghost" id="back">Kembali ke menu</button></div><div id="body"></div>`;$("#back").onclick=()=>show(null)}
+function result(key,title,stats,unit,val){const nb=val>store.get(key);if(nb)store.set(key,val);
+ $("#body").insertAdjacentHTML("beforeend",`<div class="res"><h2>${title}</h2><p class="mute">${nb?"Skor terbaik baru!":"Skor terbaik: "+store.get(key)+" "+unit}</p><div class="stats">${stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div><div class="row"><button class="btn" id="again">Main lagi</button><button class="btn ghost" id="m2">Pilih game lain</button></div></div>`);
+ $("#again").onclick=()=>show(gname);$("#m2").onclick=()=>show(null)}
+
+/* 1. Tes kata per menit */
+function test(){head("Tes Kata per Menit");let dur=60;
+ const b=$("#body");
+ b.innerHTML=`<div class="row" style="margin-bottom:12px"><span class="mute">Durasi:</span><div class="seg" id="seg"><button data-d="30">30 detik</button><button data-d="60" aria-pressed="true">60 detik</button><button data-d="120">2 menit</button></div></div><div class="stats"><div class="stat"><b id="t">60</b><span>detik tersisa</span></div><div class="stat"><b id="w">0</b><span>WPM</span></div><div class="stat"><b id="a">100%</b><span>akurasi</span></div></div><div class="words" id="txt" aria-label="Teks yang harus diketik"></div><input class="type" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Mulai mengetik di sini…">`;
+ let text,spans,start=0,timer=null,done=false;
+ const inp=$("#in");
+ function setup(){clearInterval(timer);start=0;done=false;text=rnd(260).join(" ");$("#txt").innerHTML=[...text].map(c=>`<span>${c}</span>`).join("");spans=[...$("#txt").children];spans[0].className="cur";$("#txt").scrollTop=0;inp.value="";inp.disabled=false;$("#t").textContent=dur;$("#w").textContent=0;$("#a").textContent="100%";inp.focus()}
+ const stat=()=>{const v=inp.value;let ok=0;for(let i=0;i<v.length;i++)if(v[i]===text[i])ok++;const m=Math.max((Date.now()-start)/60000,1/600);return{ok,len:v.length,wpm:Math.round(ok/5/m),acc:v.length?Math.round(ok/v.length*100):100}};
+ function paint(){const v=inp.value;spans.forEach((s,i)=>{s.className=i<v.length?(v[i]===text[i]?"ok":"bad"):i===v.length?"cur":""});const c=spans[v.length];if(c){const top=c.offsetTop-$("#txt").offsetTop;$("#txt").scrollTop=Math.max(0,top-70)}}
+ function end(){done=true;clearInterval(timer);inp.disabled=true;const s=stat(),wpm=Math.round(s.ok/5/(dur/60));result("test","Waktu habis!",[[wpm,"WPM"],[s.acc+"%","akurasi"],[s.ok,"karakter benar"],[s.len-s.ok,"karakter salah"]],"WPM",wpm)}
+ inp.oninput=()=>{if(done)return;if(!start){start=Date.now();timer=setInterval(()=>{const left=Math.max(0,dur-Math.floor((Date.now()-start)/1000));$("#t").textContent=left;const s=stat();$("#w").textContent=s.wpm;$("#a").textContent=s.acc+"%";if(left<=0)end()},250)}paint();};
+ inp.onpaste=e=>e.preventDefault();
+ $("#seg").onclick=e=>{const d=e.target.dataset.d;if(!d)return;dur=+d;document.querySelectorAll("#seg button").forEach(x=>x.setAttribute("aria-pressed",x===e.target));root.querySelector(".res")?.remove();setup()};
+ stop=()=>clearInterval(timer);setup()}
+
+/* 2. Hujan kata */
+function rain(){head("Hujan Kata");
+ $("#body").innerHTML=`<div class="stats"><div class="stat"><b id="sc">0</b><span>poin</span></div><div class="stat"><b id="lv">5</b><span>nyawa</span></div><div class="stat"><b id="lvl">1</b><span>level</span></div></div><div class="rain" id="field"><div class="floor"></div></div><input class="type" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik kata lalu spasi atau Enter">`;
+ const f=$("#field"),inp=$("#in");let items=[],score=0,lives=5,level=1,raf,last=performance.now(),spawn=0,over=false,killed=0;
+ const fh=()=>f.clientHeight-30;
+ function add(){const w=W[Math.random()*W.length|0];const el=document.createElement("div");el.className="w";el.textContent=w;f.appendChild(el);const x=Math.random()*Math.max(1,f.clientWidth-el.offsetWidth-8)+4;items.push({w,el,x,y:-30});el.style.left=x+"px"}
+ function hit(){const v=inp.value.trim().toLowerCase();if(!v)return;const i=items.findIndex(o=>o.w===v);if(i>-1){const o=items.splice(i,1)[0];o.el.remove();score+=o.w.length*level;killed++;level=1+Math.floor(killed/8);$("#sc").textContent=score;$("#lvl").textContent=level;inp.value="";inp.classList.remove("err")}else{inp.classList.add("err")}}
+ function match(){const v=inp.value.trim().toLowerCase();items.forEach(o=>o.el.classList.toggle("m",!!v&&o.w.startsWith(v)));inp.classList.remove("err")}
+ inp.oninput=()=>{match();if(/\s$/.test(inp.value))hit()};
+ inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();hit()}};
+ function end(){over=true;inp.disabled=true;cancelAnimationFrame(raf);result("rain","Game selesai",[[score,"poin"],[killed,"kata berhasil"],[level,"level tercapai"]],"poin",score)}
+ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;spawn-=dt;if(spawn<=0){add();spawn=Math.max(.7,2.1-level*.18)}
+  const sp=38+level*9;for(const o of items){o.y+=sp*dt;o.el.style.transform=`translateY(${o.y}px)`}
+  for(let i=items.length-1;i>=0;i--)if(items[i].y>fh()){items[i].el.remove();items.splice(i,1);lives--;$("#lv").textContent=lives;if(lives<=0){end();return}}
+  raf=requestAnimationFrame(loop)}
+ stop=()=>{over=true;cancelAnimationFrame(raf)};inp.focus();raf=requestAnimationFrame(loop)}
+
+/* 3. Lomba 25 kata */
+function sprint(){head("Lomba 25 Kata");const N=25,ws=rnd(N);let i=0,start=0,timer=null,typed=0,miss=0;
+ $("#body").innerHTML=`<div class="stats"><div class="stat"><b id="tm">0.0</b><span>detik</span></div><div class="stat"><b id="pr">0/${N}</b><span>kata</span></div><div class="stat"><b id="ms">0</b><span>salah ketik</span></div></div><div class="bar"><i id="bar"></i></div><div class="big mono" id="cur"></div><div class="next mono" id="nx"></div><input class="type" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik kata di atas, lalu tekan spasi">`;
+ const inp=$("#in");
+ const draw=()=>{$("#cur").textContent=ws[i];$("#nx").textContent=ws.slice(i+1,i+4).join("  ");$("#pr").textContent=i+"/"+N;$("#bar").style.width=i/N*100+"%"};
+ inp.oninput=()=>{if(!start){start=Date.now();timer=setInterval(()=>$("#tm").textContent=((Date.now()-start)/1000).toFixed(1),100)}
+  const v=inp.value;inp.classList.toggle("err",!ws[i].startsWith(v.trim()));
+  if(/\s$/.test(v)){if(v.trim()===ws[i]){typed+=ws[i].length+1;i++;inp.value="";inp.classList.remove("err");if(i>=N){fin();return}draw()}else{miss++;$("#ms").textContent=miss;inp.value=""}}};
+ inp.onpaste=e=>e.preventDefault();
+ function fin(){clearInterval(timer);const s=(Date.now()-start)/1000;inp.disabled=true;$("#bar").style.width="100%";$("#pr").textContent=N+"/"+N;$("#tm").textContent=s.toFixed(1);const wpm=Math.round(typed/5/(s/60));result("sprint","Selesai!",[[s.toFixed(1)+" dtk","waktu"],[wpm,"WPM"],[miss,"salah ketik"]],"WPM",wpm)}
+ stop=()=>clearInterval(timer);draw();inp.focus()}
+function daily(){
+ head("Tantangan Harian");
+ const body=$("#body");
+ body.innerHTML=`<p class="daily-status" id="daily-status" role="status">Memuat tantangan dan leaderboard…</p><div id="daily-content"></div>`;
+ const status=$("#daily-status"),content=$("#daily-content");
+ let playerId,timer=null,cancelled=false;
+ stop=()=>{cancelled=true;clearInterval(timer)};
+ const api=async(url,options)=>{
+  let response;
+  try{response=await fetch(url,options)}catch(e){throw new Error("Server tidak dapat dijangkau. Jalankan python3 app.py lalu coba lagi.")}
+  let data;
+  try{data=await response.json()}catch(e){throw new Error("Respons server tidak valid.")}
+  if(!response.ok)throw new Error(data.error||"Permintaan gagal.");
+  return data
+ };
+ const showError=message=>{
+  status.textContent=message;
+  const retry=document.createElement("button");retry.className="btn";retry.textContent="Coba lagi";retry.onclick=daily;
+  content.replaceChildren(retry)
+ };
+ const historyList=(target,title,rows,kind)=>{
+  target.replaceChildren();
+  const heading=document.createElement("h3");heading.textContent=title;target.appendChild(heading);
+  if(!rows.length){const empty=document.createElement("p");empty.className="daily-empty mute";empty.textContent=kind==="history"?"Belum ada skor. Selesaikan tantangan pertamamu!":"Belum ada skor hari ini.";target.appendChild(empty);return}
+  const list=document.createElement("ol");list.className="daily-list";
+  rows.forEach((row,index)=>{
+   const item=document.createElement("li"),label=document.createElement("span"),score=document.createElement("strong");
+   if(kind==="leaderboard"){label.textContent=(index+1)+". "+row.name;score.textContent=(row.duration_ms/1000).toFixed(1)+" dtk"}
+   else{label.textContent=row.challenge_date+" · "+row.errors+" salah";score.textContent=(row.duration_ms/1000).toFixed(1)+" dtk"}
+   item.append(label,score);list.appendChild(item)
+  });
+  target.appendChild(list)
+ };
+ const renderHistory=data=>{
+  historyList($("#daily-leaderboard"),"Leaderboard hari ini",data.leaderboard,"leaderboard");
+  historyList($("#daily-history"),"Riwayat percobaanmu",data.history,"history")
+ };
+ const load=async()=>{
+  try{
+   playerId=localStorage.getItem("kc_player_id");
+   if(!playerId){playerId=crypto.randomUUID();localStorage.setItem("kc_player_id",playerId)}
+   const data=await api("/api/daily?player_id="+encodeURIComponent(playerId));
+   if(cancelled)return;
+   content.innerHTML=`<div class="daily-layout"><section class="res daily-challenge"><div class="daily-meta"><span class="daily-label">TANTANGAN HARI INI · UTC</span><strong id="daily-date"></strong></div><div class="daily-setup"><div class="daily-name-field"><label for="daily-name">Nama di leaderboard</label><input class="type" id="daily-name" maxlength="20" autocomplete="nickname" placeholder="Contoh: JagoKetik"></div><button class="btn" id="daily-start">Mulai</button></div><div class="stats"><div class="stat"><b id="daily-time">0.0</b><span>detik</span></div><div class="stat"><b id="daily-progress">0/25</b><span>kata</span></div><div class="stat"><b id="daily-errors">0</b><span>salah ketik</span></div></div><div class="bar"><i id="daily-bar"></i></div><div class="big mono" id="daily-current"></div><div class="next mono" id="daily-next"></div><input class="type" id="daily-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tekan Mulai untuk menerima tantangan" disabled></section><div class="daily-side"><section class="res" id="daily-leaderboard"></section><section class="res" id="daily-history"></section></div></div>`;
+   $("#daily-date").textContent=data.date;
+   $("#daily-name").value=localStorage.getItem("kc_player_name")||"";
+   renderHistory(data);
+   status.textContent="Kata harian sama untuk semua pemain. Waktu mulai saat kamu mengetik kata pertama.";
+   const words=data.words,N=words.length,input=$("#daily-input");
+   let index=0,start=0,typed=0,errors=0,finished=false;
+   const draw=()=>{$("#daily-current").textContent=words[index]||"Selesai!";$("#daily-next").textContent=words.slice(index+1,index+4).join("  ");$("#daily-progress").textContent=index+"/"+N;$("#daily-bar").style.width=index/N*100+"%"};
+   const finish=async()=>{
+    if(finished)return;finished=true;clearInterval(timer);input.disabled=true;
+    const elapsed=Math.max(1000,Date.now()-start),seconds=elapsed/1000,wpm=Math.round(typed/5/(seconds/60));
+    $("#daily-bar").style.width="100%";$("#daily-progress").textContent=N+"/"+N;$("#daily-time").textContent=seconds.toFixed(1);
+    try{
+     const saved=await api("/api/daily/scores",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({player_id:playerId,name:$("#daily-name").value.trim(),challenge_date:data.date,duration_ms:elapsed,errors})});
+     if(cancelled)return;
+     renderHistory(saved);status.textContent="Skor berhasil disimpan ke leaderboard.";
+    }catch(error){if(cancelled)return;status.textContent="Tantangan selesai, tetapi skor belum tersimpan: "+error.message}
+    if(cancelled)return;
+    result("daily","Tantangan selesai!",[[seconds.toFixed(1)+" dtk","waktu"],[wpm,"WPM"],[errors,"salah ketik"]],"WPM",wpm)
+   };
+   $("#daily-start").onclick=()=>{
+    const name=$("#daily-name").value.trim();
+    if(!name||name.length>20){status.textContent="Isi nama leaderboard (maksimal 20 karakter) terlebih dahulu.";$("#daily-name").focus();return}
+    try{localStorage.setItem("kc_player_name",name)}catch(error){status.textContent="Nama tidak dapat disimpan di browser ini.";return}
+    $("#daily-name").disabled=true;$("#daily-start").disabled=true;input.disabled=false;input.placeholder="Ketik kata di atas, lalu tekan spasi";input.focus()
+   };
+   input.oninput=()=>{
+    if(finished)return;
+    if(!start){start=Date.now();timer=setInterval(()=>$("#daily-time").textContent=((Date.now()-start)/1000).toFixed(1),100)}
+    const value=input.value;
+    input.classList.toggle("err",!words[index].startsWith(value.trim()));
+    if(/\s$/.test(value)){
+     if(value.trim()===words[index]){typed+=words[index].length+1;index++;input.value="";input.classList.remove("err");draw();if(index>=N)finish()}
+     else{errors++;$("#daily-errors").textContent=errors;input.value="";input.classList.remove("err")}
+    }
+   };
+   input.onpaste=event=>event.preventDefault();
+   draw()
+  }catch(error){if(!cancelled)showError(error.message)}
+ };
+ load();
+}
+bests();
+</script>
+<script src="klik-animasi.js"></script>
+</body>
+</html>
